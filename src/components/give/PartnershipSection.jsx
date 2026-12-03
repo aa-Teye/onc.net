@@ -1,7 +1,5 @@
-import { useState, useEffect } from 'react'
-
-// TODO: Replace with your Paystack public key from dashboard.paystack.com
-const PAYSTACK_KEY = 'pk_test_4ca05c4f5ba99328e539a67aab15a35040d31904'
+import { useState } from 'react'
+import { MomoGiveFlow } from './MomoGive'
 
 const tiers = [
   {
@@ -34,123 +32,13 @@ const tiers = [
 ]
 
 function PartnerForm({ tier, onClose }) {
-  const [form, setForm] = useState({ name: '', email: '', phone: '', amount: tier.amountNum || '' })
-  const [loading, setLoading] = useState(false)
-  const [success, setSuccess] = useState(false)
-
-  useEffect(() => {
-    if (!document.getElementById('paystack-script')) {
-      const script = document.createElement('script')
-      script.id = 'paystack-script'
-      script.src = 'https://js.paystack.co/v1/inline.js'
-      document.body.appendChild(script)
-    }
-  }, [])
-
-  function handleChange(e) {
-    setForm(f => ({ ...f, [e.target.name]: e.target.value }))
-  }
-
-  function handlePay(e) {
-    e.preventDefault()
-    const amt = parseFloat(form.amount)
-    if (!form.name || !form.email || !amt) return
-
-    setLoading(true)
-
-    const handler = window.PaystackPop.setup({
-      key: PAYSTACK_KEY,
-      email: form.email,
-      amount: amt * 100,
-      currency: 'GHS',
-      ref: 'ONC_PARTNER_' + Date.now(),
-      metadata: {
-        custom_fields: [
-          { display_name: 'Full Name',         variable_name: 'name',  value: form.name },
-          { display_name: 'Phone',             variable_name: 'phone', value: form.phone },
-          { display_name: 'Partnership Tier',  variable_name: 'tier',  value: tier.name },
-        ],
-      },
-      onSuccess: () => { setLoading(false); setSuccess(true) },
-      onCancel:  () => setLoading(false),
-    })
-    handler.openIframe()
-  }
-
-  if (success) {
-    return (
-      <div className="text-center py-8 px-4">
-        <span className="material-symbols-outlined text-secondary text-[56px]">check_circle</span>
-        <h3 className="text-primary text-2xl font-extrabold mt-4 mb-2">Welcome, Partner!</h3>
-        <p className="text-on-surface-variant text-sm leading-relaxed mb-6">
-          Thank you for becoming a <strong>{tier.name}</strong>. Your commitment is received and
-          your name is added to our prayer wall. God bless you!
-        </p>
-        <button
-          onClick={onClose}
-          className="bg-primary text-on-primary px-8 py-3 rounded-xl text-sm font-bold"
-        >
-          Close
-        </button>
-      </div>
-    )
-  }
-
   return (
-    <form onSubmit={handlePay} className="p-6 sm:p-8">
-      <h3 className="text-primary text-xl font-extrabold mb-1">{tier.name}</h3>
-      <p className="text-secondary text-sm font-bold mb-6">{tier.amount || 'Custom amount'}</p>
-
-      <div className="space-y-4">
-        <div>
-          <label className="text-xs font-bold text-on-surface-variant uppercase tracking-widest block mb-1">Full Name *</label>
-          <input
-            name="name" required value={form.name} onChange={handleChange}
-            placeholder="Your full name"
-            className="w-full px-4 py-3 rounded-xl border border-outline-variant text-sm outline-none focus:border-secondary transition-colors bg-surface"
-          />
-        </div>
-        <div>
-          <label className="text-xs font-bold text-on-surface-variant uppercase tracking-widest block mb-1">Email Address *</label>
-          <input
-            name="email" type="email" required value={form.email} onChange={handleChange}
-            placeholder="your@email.com"
-            className="w-full px-4 py-3 rounded-xl border border-outline-variant text-sm outline-none focus:border-secondary transition-colors bg-surface"
-          />
-        </div>
-        <div>
-          <label className="text-xs font-bold text-on-surface-variant uppercase tracking-widest block mb-1">Phone Number</label>
-          <input
-            name="phone" value={form.phone} onChange={handleChange}
-            placeholder="+233 XX XXX XXXX"
-            className="w-full px-4 py-3 rounded-xl border border-outline-variant text-sm outline-none focus:border-secondary transition-colors bg-surface"
-          />
-        </div>
-        {tier.amountNum === 0 && (
-          <div>
-            <label className="text-xs font-bold text-on-surface-variant uppercase tracking-widest block mb-1">Amount (GHS) *</label>
-            <input
-              name="amount" type="number" min="1" required value={form.amount} onChange={handleChange}
-              placeholder="Enter amount"
-              className="w-full px-4 py-3 rounded-xl border border-outline-variant text-sm outline-none focus:border-secondary transition-colors bg-surface"
-            />
-          </div>
-        )}
-      </div>
-
-      <button
-        type="submit"
-        disabled={loading}
-        className="w-full mt-6 py-4 rounded-xl text-sm font-extrabold uppercase tracking-widest transition-all active:scale-95"
-        style={{ background: loading ? 'rgba(115,92,0,0.5)' : 'linear-gradient(135deg, #735c00, #ffe088)', color: '#00113a' }}
-      >
-        {loading ? 'Opening payment…' : `Pay ${tier.amountNum ? 'GHS ' + tier.amountNum : (form.amount ? 'GHS ' + form.amount : '')} →`}
-      </button>
-
-      <p className="text-center text-on-surface-variant text-xs mt-4">
-        Secured by Paystack · Card, MoMo & Bank Transfer accepted
-      </p>
-    </form>
+    <MomoGiveFlow
+      title={tier.name}
+      defaultAmount={tier.amountNum || ''}
+      defaultPurpose={`Partnership — ${tier.name}`}
+      onClose={onClose}
+    />
   )
 }
 

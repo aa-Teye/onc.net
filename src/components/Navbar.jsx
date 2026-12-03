@@ -2,11 +2,13 @@ import { useState, useEffect } from 'react'
 import { NavLink } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import TranslateButton from './TranslateButton'
+import SearchModal from './SearchModal'
 
 const navKeys = [
   { key: 'nav.home',        to: '/' },
   { key: 'nav.about',       to: '/about' },
   { key: 'nav.sermons',     to: '/sermons' },
+  { key: 'nav.word',        to: '/word' },
   { key: 'nav.ministries',  to: '/ministries' },
   { key: 'nav.give',        to: '/give' },
   { key: 'nav.contact',     to: '/contact' },
@@ -16,6 +18,20 @@ export default function Navbar() {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false)
+
+  // Ctrl+K / Cmd+K or "/" opens site search from anywhere
+  useEffect(() => {
+    const onKey = e => {
+      const typing = /input|textarea|select/i.test(document.activeElement?.tagName || '')
+      if ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !typing)) {
+        e.preventDefault()
+        setSearchOpen(true)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -74,14 +90,14 @@ export default function Navbar() {
         </NavLink>
 
         {/* Desktop nav links */}
-        <div className="hidden md:flex items-center gap-8 px-8">
+        <div className="hidden lg:flex items-center gap-5 xl:gap-7 px-4">
           {navKeys.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
               end={link.to === '/'}
               className={({ isActive }) =>
-                `text-sm font-bold uppercase tracking-widest transition-colors ${
+                `text-[13px] xl:text-sm font-bold uppercase tracking-wider xl:tracking-widest whitespace-nowrap transition-colors ${
                   isActive ? 'text-secondary' : 'text-on-surface hover:text-secondary'
                 }`
               }
@@ -93,10 +109,19 @@ export default function Navbar() {
 
         {/* Right side */}
         <div className="flex items-center gap-2 sm:gap-3">
+          <button
+            onClick={() => { setOpen(false); setSearchOpen(true) }}
+            className="flex items-center gap-2 h-10 px-2.5 2xl:pl-3 2xl:pr-2 rounded-full text-primary hover:bg-primary/5 2xl:border 2xl:border-outline-variant transition-colors"
+            aria-label="Search the website"
+          >
+            <span className="material-symbols-outlined text-[22px]">search</span>
+            <span className="hidden 2xl:inline text-sm text-on-surface-variant">Search</span>
+            <kbd className="hidden 2xl:inline text-[10px] font-bold text-on-surface-variant border border-outline-variant rounded px-1.5 py-0.5">Ctrl K</kbd>
+          </button>
           <TranslateButton />
           <NavLink
             to="/live"
-            className="hidden sm:flex items-center gap-2 px-4 py-2 text-sm font-bold rounded-lg transition-all active:scale-95"
+            className="hidden sm:flex items-center gap-2 px-4 py-2 text-sm font-bold rounded-lg transition-all active:scale-95 whitespace-nowrap"
             style={{ background: 'rgba(255,0,0,0.12)', border: '1px solid rgba(255,0,0,0.25)', color: '#f87171' }}
           >
             <span className="w-2 h-2 rounded-full bg-red-500 flex-shrink-0" style={{ animation: 'livePulse 1.5s ease-in-out infinite' }} />
@@ -105,7 +130,7 @@ export default function Navbar() {
 
           {/* Hamburger — mobile only */}
           <button
-            className="md:hidden flex flex-col justify-center items-center w-10 h-10 gap-[5px]"
+            className="lg:hidden flex flex-col justify-center items-center w-10 h-10 gap-[5px]"
             onClick={() => setOpen(o => !o)}
             aria-label="Toggle menu"
           >
@@ -123,9 +148,11 @@ export default function Navbar() {
         `}</style>
       </header>
 
+      <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
+
       {/* Mobile menu drawer */}
       <div
-        className={`fixed top-[68px] left-0 w-full z-40 md:hidden transition-all duration-300 ${
+        className={`fixed top-[68px] left-0 w-full z-40 lg:hidden transition-all duration-300 ${
           open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         style={{ background: 'rgba(0,17,58,0.97)', backdropFilter: 'blur(16px)' }}

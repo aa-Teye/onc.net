@@ -34,7 +34,8 @@ export default function Footer() {
             </h4>
             <div className="flex flex-col gap-3">
               {[
-                { label: 'About',       to: '/about' },
+                { label: 'Events',      to: '/about' },
+                { label: 'Daily Word',  to: '/word' },
                 { label: 'Sermons',     to: '/sermons' },
                 { label: 'Ministries',  to: '/ministries' },
                 { label: 'Give',        to: '/give' },
@@ -69,12 +70,12 @@ export default function Footer() {
             <div className="flex flex-col gap-3">
               {[
                 { label: '054 636 3957',    href: 'tel:0546363957' },
-                { label: 'Facebook',         href: '#' },
+                { label: 'Facebook',         href: 'https://facebook.com/overcomersnation' },
                 { label: 'YouTube',          href: 'https://youtube.com/@overcomersnationchurch2041' },
-                { label: 'Telegram',         href: '#' },
-                { label: 'Podbean',          href: '#' },
+                { label: 'Telegram',         href: 'https://t.me/overcomersnation' },
+                { label: 'Instagram',        href: 'https://instagram.com/overcomersnation' },
               ].map(({ label, href }) => (
-                <a key={label} href={href} style={{ color: '#cdd6f4', fontSize: '14px' }}
+                <a key={label} href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" style={{ color: '#cdd6f4', fontSize: '14px' }}
                   className="hover:text-white transition-colors">
                   {label}
                 </a>

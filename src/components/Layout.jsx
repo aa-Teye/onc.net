@@ -5,6 +5,7 @@ import Footer from './Footer'
 import WhatsAppButton from './WhatsAppButton'
 import PrayerModal from './PrayerModal'
 import SocialSidebar from './SocialSidebar'
+import { ScrollProgress, BackToTop, LiveNowBanner, InteractiveEffects } from './Effects'
 import { useScrolledPastHero } from '../hooks/useScrolledPastHero'
 
 function useSectionReveal() {
@@ -60,11 +61,15 @@ export default function Layout({ children, showFloating = true }) {
   return (
     <div className="bg-background text-on-surface overflow-x-hidden">
       <div className="majesty-bar" />
+      <ScrollProgress />
+      <InteractiveEffects />
       <Navbar />
+      <LiveNowBanner />
       <main style={{ paddingTop: '4px' }}>
         {children}
       </main>
       <Footer />
+      <BackToTop />
 
       {showFloating && (
         <>

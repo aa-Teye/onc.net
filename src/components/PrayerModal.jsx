@@ -1,12 +1,14 @@
 import { useState } from 'react'
+import { sendForm } from '../lib/sendForm'
 
 export default function PrayerModal() {
   const [open, setOpen] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [form, setForm] = useState({ name: '', email: '', request: '' })
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
+    await sendForm('Prayer Request', { name: form.name, email: form.email, request: form.request })
     setSubmitted(true)
     setTimeout(() => { setOpen(false); setSubmitted(false); setForm({ name: '', email: '', request: '' }) }, 2500)
   }

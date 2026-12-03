@@ -210,3 +210,89 @@
   animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+
+/* ═══════════════ NEW EFFECTS ═══════════════ */
+
+/* Reading progress bar (sits on the gold majesty bar) */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; width: 100%; height: 4px; z-index: 101;
+  transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, #ffe088, #fed65b, #ffffff);
+  box-shadow: 0 0 12px rgba(255, 224, 136, 0.8);
+  pointer-events: none;
+}
+
+/* Gold gradient text */
+.gold-text {
+  background: linear-gradient(135deg, #ffe088 0%, #e9c349 45%, #fff3c4 60%, #c9a227 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+/* Living "aurora" background for dark sections */
+.aurora { position: relative; isolation: isolate; }
+.aurora::before, .aurora::after {
+  content: ''; position: absolute; z-index: 0; pointer-events: none;
+  width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(80px); opacity: 0.35;
+}
+.aurora::before {
+  background: radial-gradient(circle, #735c00 0%, transparent 65%);
+  top: -30vmax; left: -15vmax; animation: auroraA 18s ease-in-out infinite alternate;
+}
+.aurora::after {
+  background: radial-gradient(circle, #2a4386 0%, transparent 65%);
+  bottom: -30vmax; right: -15vmax; animation: auroraB 22s ease-in-out infinite alternate;
+}
+@keyframes auroraA { to { transform: translate(25vmax, 12vmax) scale(1.2); } }
+@keyframes auroraB { to { transform: translate(-20vmax, -10vmax) scale(1.15); } }
+
+/* Pulsing ring for important buttons */
+.pulse-ring { position: relative; }
+.pulse-ring::after {
+  content: ''; position: absolute; inset: -4px; border-radius: inherit;
+  border: 2px solid rgba(255, 224, 136, 0.7); animation: ring 2.2s ease-out infinite; pointer-events: none;
+}
+@keyframes ring { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.25); } }
+
+/* Bottom-sheet / drop-in animations for modals and banners */
+@keyframes sheetUp { from { opacity: 0; transform: translateY(40px) scale(0.98); } to { opacity: 1; transform: none; } }
+.sheet-up { animation: sheetUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes sheetDown { from { opacity: 0; transform: translate(-50%, -16px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.sheet-down { animation: sheetDown 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Thank-you celebration */
+@keyframes celebrate { 0% { transform: scale(0.3) rotate(-20deg); opacity: 0; } 60% { transform: scale(1.15) rotate(6deg); opacity: 1; } 100% { transform: none; } }
+.celebrate { animation: celebrate 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; box-shadow: 0 0 40px rgba(255, 224, 136, 0.6); }
+
+/* 3D tilt cards with a moving shine */
+.tilt-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  transform-style: preserve-3d; will-change: transform; position: relative;
+}
+.tilt-card.tilting { transition: transform 0.08s linear, box-shadow 0.35s ease; box-shadow: 0 24px 48px rgba(0, 17, 58, 0.18); }
+.fx-on .tilt-card::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(400px circle at var(--sx, 50%) var(--sy, 50%), rgba(255, 224, 136, 0.18), transparent 45%);
+  transition: opacity 0.3s ease;
+}
+.fx-on .tilt-card.tilting::after { opacity: 1; }
+
+/* Magnetic buttons */
+.magnetic { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.magnetic.pulled { transition: transform 0.1s linear; }
+
+/* Soft gold spotlight following the mouse (desktop only) */
+.cursor-glow { display: none; }
+.fx-on .cursor-glow {
+  display: block; position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(500px circle at var(--mx, -100px) var(--my, -100px), rgba(255, 214, 91, 0.07), transparent 60%);
+}
+
+.text-balance { text-wrap: balance; }
+
+/* Respect visitors who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .reveal-section { opacity: 1; transform: none; }
+}

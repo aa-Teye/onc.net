@@ -1,29 +1,12 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useSermons, timeAgo } from '../hooks/useSermons'
 
-const messages = [
-  {
-    id: 'dUuIJ3ifXdU',
-    title: 'The Priority of Love – Your Greatest Quest',
-    speaker: 'Overcomers Nation Church',
-    badge: 'Latest',
-  },
-  {
-    id: 'uHeNqbxzUYM',
-    title: 'Understanding Your Worth in Christ',
-    speaker: 'Rev Dr Ebenezer Okronipa',
-    badge: null,
-  },
-  {
-    id: 'Azb7wu-opAk',
-    title: 'What God Builds, Hell Attacks',
-    speaker: 'Overcomers Nation Church',
-    badge: null,
-  },
-]
 
 export default function MediaSection() {
   const [playing, setPlaying] = useState(null)
+  const { videos } = useSermons()
+  const messages = videos.slice(0, 3).map((v, i) => ({ ...v, speaker: `Rev. Dr. Ebenezer Okronipa · ${timeAgo(v.published)}`, badge: i === 0 ? 'Latest' : null }))
 
   return (
     <section className="py-[120px] bg-primary text-white">
@@ -49,8 +32,8 @@ export default function MediaSection() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {messages.map((msg, i) => (
             <div
-              key={i}
-              className="group cursor-pointer"
+              key={msg.id}
+              className="group cursor-pointer tilt-card"
               onClick={() => setPlaying(playing === i ? null : i)}
             >
               <div className="relative aspect-video overflow-hidden rounded-xl bg-black mb-4">
@@ -68,7 +51,7 @@ export default function MediaSection() {
                       alt={msg.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       src={`https://img.youtube.com/vi/${msg.id}/hqdefault.jpg`}
-                      onError={e => { e.target.src = `https://img.youtube.com/vi/${msg.id}/mqdefault.jpg` }}
+                      onError={e => { e.target.onerror = null; e.target.src = msg.thumb }}
                     />
                     <div className="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors" />
                     <div className="absolute inset-0 flex items-center justify-center">

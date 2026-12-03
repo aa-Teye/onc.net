@@ -77,7 +77,7 @@ export default function HeroSection() {
           <div className="flex flex-wrap gap-5">
             <Link
               to="/live"
-              className="inline-flex items-center gap-3 font-extrabold rounded-xl transition-all active:scale-95"
+              className="inline-flex items-center gap-3 font-extrabold rounded-xl transition-all active:scale-95 magnetic"
               style={{
                 background: '#fed65b',
                 color: '#00113a',
@@ -94,7 +94,7 @@ export default function HeroSection() {
 
             <Link
               to="/sermons"
-              className="inline-flex items-center gap-2 font-bold rounded-xl transition-all active:scale-95"
+              className="inline-flex items-center gap-2 font-bold rounded-xl transition-all active:scale-95 magnetic"
               style={{
                 border: '1.5px solid rgba(233,195,73,0.55)',
                 color: '#fed65b',

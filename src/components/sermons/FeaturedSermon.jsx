@@ -1,9 +1,12 @@
 import { useState } from 'react'
-
-const FEATURED_ID = 'dUuIJ3ifXdU'
+import { useSermons, timeAgo } from '../../hooks/useSermons'
+import { YT_CHANNEL_URL } from '../../data/sermonsFallback'
 
 export default function FeaturedSermon() {
   const [playing, setPlaying] = useState(false)
+  const { videos } = useSermons()
+  const latest = videos[0]
+  const FEATURED_ID = latest.id
 
   return (
     <section className="relative w-full h-[707px] min-h-[600px] bg-primary flex items-end overflow-hidden">
@@ -16,7 +19,8 @@ export default function FeaturedSermon() {
         <img
           className="w-full h-full object-cover opacity-60"
           alt="A powerful cinematic shot of a modern church stage"
-          src="https://lh3.googleusercontent.com/aida-public/AB6AXuBj2HTj7q0EWCVM48s8FTfsmFkUfVWoegl6n9_ELrmjFJe8s4nA0MrrB7pmiYTmBdKhyKt2Jz4Xd5ImFxRQMnt4YHvTGbY_xEiPBy0rnJ2ug-K7YFZ0gLoauD9cH2bgGJ6V2t1EfJR49elWdmikIaoB0oWtt2d6qmyi3UNe1fo68IzwcLCp0EzrVPfxDG6cAyDl5SRb_OWsF9Nli5GO3cMTBMadzVKCEcoam1D95aXRwU3ws7rHXgIzrOq2CLetvQrlMDBj2369m7Ej"
+          src={`https://i.ytimg.com/vi/${FEATURED_ID}/maxresdefault.jpg`}
+          onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = latest.thumb }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/40 to-transparent" />
       </div>
@@ -48,21 +52,21 @@ export default function FeaturedSermon() {
       >
         <div className="flex items-center gap-2 mb-4">
           <span className="bg-secondary text-on-secondary px-3 py-1 rounded-full text-sm font-bold">
-            FEATURED MESSAGE
+            LATEST MESSAGE
           </span>
-          <span className="text-secondary-fixed text-sm font-bold">OVERCOMERS NATION CHURCH</span>
+          <span className="text-secondary-fixed text-sm font-bold">REV. DR. EBENEZER OKRONIPA</span>
         </div>
 
         <h2
-          className="text-[40px] md:text-[72px] font-black text-on-primary max-w-3xl mb-6 leading-tight"
+          className="text-[32px] md:text-[60px] font-black text-on-primary max-w-3xl mb-6 leading-tight"
           style={{ letterSpacing: '-0.04em' }}
         >
-          The Priority of Love
+          {latest.title}
         </h2>
 
         <p className="text-[16px] md:text-[18px] text-on-primary/80 max-w-2xl mb-8 leading-relaxed">
-          Your Greatest Quest — a transformative message on walking in the highest commandment
-          and experiencing God's love in every dimension of life.
+          <span className="line-clamp-3">{latest.description || 'The newest message from Rev. Dr. Ebenezer Okronipa.'}</span>
+          <span className="block mt-2 text-secondary-fixed text-sm font-bold">{timeAgo(latest.published)}</span>
         </p>
 
         <div className="flex flex-wrap gap-4">
@@ -73,7 +77,7 @@ export default function FeaturedSermon() {
             <span className="material-symbols-outlined">play_circle</span> WATCH NOW
           </button>
           <a
-            href="https://www.youtube.com/@overcomersnationchurch2041"
+            href={YT_CHANNEL_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="border border-on-primary/60 text-on-primary px-8 py-4 rounded-lg text-sm font-bold hover:bg-on-primary hover:text-primary transition-all"

@@ -19,7 +19,7 @@ export default function CTASection() {
         </div>
         <Link
           to="/give"
-          className="inline-flex items-center gap-2 font-extrabold rounded-xl whitespace-nowrap transition-all active:scale-95 hover:opacity-90"
+          className="inline-flex items-center gap-2 font-extrabold rounded-xl whitespace-nowrap transition-all active:scale-95 hover:opacity-90 magnetic"
           style={{ background: '#00113a', color: '#fff', fontSize: '15px', padding: '18px 34px' }}
         >
           Give / Support

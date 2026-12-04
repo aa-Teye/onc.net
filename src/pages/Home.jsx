@@ -9,6 +9,7 @@ import TestimoniesSlider from '../components/TestimoniesSlider'
 import MediaSection from '../components/MediaSection'
 import NewsletterSection from '../components/NewsletterSection'
 import CTASection from '../components/CTASection'
+import VerseOfDay from '../components/VerseOfDay'
 
 export default function Home() {
   return (
@@ -17,6 +18,9 @@ export default function Home() {
 
       {/* Countdown — first thing seen on scroll */}
       <CountdownSection />
+
+      {/* Verse of the day */}
+      <VerseOfDay />
 
       {/* Impact stats */}
       <StatsSection />

@@ -83,7 +83,7 @@ export default function MinistriesGrid() {
         {ministries.map((m, i) => (
           <div
             key={i}
-            className="group flex flex-col bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300"
+            className="tilt-card group flex flex-col bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:shadow-xl"
           >
             <div className="aspect-video relative overflow-hidden">
               <img

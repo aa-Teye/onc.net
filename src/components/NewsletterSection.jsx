@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { sendForm } from '../lib/sendForm'
 
 export default function NewsletterSection() {
   const [email, setEmail] = useState('')
@@ -9,21 +10,7 @@ export default function NewsletterSection() {
     if (!email) return
     setStatus('loading')
 
-    // TODO: Replace this URL with your Mailchimp form action URL
-    // Go to Mailchimp → Audience → Signup forms → Embedded forms → copy the action URL
-    const MAILCHIMP_URL = ''
-
-    if (!MAILCHIMP_URL) {
-      // UI preview mode — show success without real submission
-      setTimeout(() => setStatus('success'), 900)
-      return
-    }
-
-    fetch(MAILCHIMP_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      body: new URLSearchParams({ EMAIL: email }),
-    })
+    sendForm('Newsletter signup', { email, message: 'Please add me to the monthly newsletter.' })
       .then(() => setStatus('success'))
       .catch(() => setStatus('error'))
   }

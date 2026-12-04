@@ -1,0 +1,17 @@
+{
+  "name": "Overcomers Nation Church",
+  "short_name": "ONC",
+  "description": "Sermons, Daily Word, events and giving — Overcomers Nation Church, Tesano, Accra.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#00113a",
+  "theme_color": "#00113a",
+  "icons": [
+    { "src": "/images/logo.png", "sizes": "640x640", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Daily Word", "url": "/word" },
+    { "name": "Watch Live", "url": "/live" },
+    { "name": "Give", "url": "/give" }
+  ]
+}
